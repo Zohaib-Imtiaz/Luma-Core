@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/build/cmake_install.cmake",
+		"/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/build/examples/simple_receiver/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

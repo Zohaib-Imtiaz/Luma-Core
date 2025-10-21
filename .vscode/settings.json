@@ -1,0 +1,12 @@
+{
+    "explorer.openEditors.sortOrder": "editorOrder",
+    "explorer.sortOrder": "default",
+    "explorer.sortOrderLexicographicOptions": "unicode",
+    "files.associations": {
+        "*.sqlbook": "sql",
+        "*.ndjson": "jsonl",
+        "*.dbclient-js": "javascript",
+        ".env*": "dotenv",
+        "vector": "cpp"
+    }
+}

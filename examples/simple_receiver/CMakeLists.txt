@@ -1,0 +1,2 @@
+add_executable(simple_receiver simple_receiver.cpp)
+target_link_libraries(simple_receiver PRIVATE luma-core)
