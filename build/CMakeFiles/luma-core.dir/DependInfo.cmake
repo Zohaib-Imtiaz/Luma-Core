@@ -18,6 +18,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src/network/UdpReceiver.cpp" "CMakeFiles/luma-core.dir/src/network/UdpReceiver.cpp.o" "gcc" "CMakeFiles/luma-core.dir/src/network/UdpReceiver.cpp.o.d"
   "/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src/platform/common/PlatformBase.cpp" "CMakeFiles/luma-core.dir/src/platform/common/PlatformBase.cpp.o" "gcc" "CMakeFiles/luma-core.dir/src/platform/common/PlatformBase.cpp.o.d"
   "/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src/platform/macos/PlatformMac.cpp" "CMakeFiles/luma-core.dir/src/platform/macos/PlatformMac.cpp.o" "gcc" "CMakeFiles/luma-core.dir/src/platform/macos/PlatformMac.cpp.o.d"
+  "/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src/platform/macos/VirtualCameraMac.cpp" "CMakeFiles/luma-core.dir/src/platform/macos/VirtualCameraMac.cpp.o" "gcc" "CMakeFiles/luma-core.dir/src/platform/macos/VirtualCameraMac.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

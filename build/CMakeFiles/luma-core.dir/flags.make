@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -DLUMA_HAS_VIDEO_TOOLBOX=1
 
-CXX_INCLUDES = -I/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/include -I/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src -F/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/Cellar/ffmpeg/8.0_1/include
+CXX_INCLUDES = -I/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src/platform/macos -I/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/include -I/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src -F/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/Cellar/ffmpeg/8.0_1/include
 
 CXX_FLAGSarm64 = -std=gnu++17 -arch arm64 -Wall -Wextra -Wpedantic
 

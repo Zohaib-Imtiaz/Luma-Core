@@ -799,4 +799,5 @@ CMakeFiles/luma-core.dir/src/core/CorePipeline.cpp.o: \
   /Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/include/luma/platform/PlatformDetection.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/TargetConditionals.h \
   /Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src/core/../platform/macos/PlatformMac.h \
-  /Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src/core/../platform/macos/../../core/CorePipelineImpl.h
+  /Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src/core/../platform/macos/../../core/CorePipelineImpl.h \
+  /Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src/core/../platform/macos/VirtualCameraMac.h

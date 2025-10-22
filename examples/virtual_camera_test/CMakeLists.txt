@@ -1,0 +1,2 @@
+add_executable(virtual_camera_test virtual_camera_test.cpp)
+target_link_libraries(virtual_camera_test PRIVATE luma-core)

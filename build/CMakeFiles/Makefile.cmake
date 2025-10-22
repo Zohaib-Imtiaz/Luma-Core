@@ -14,6 +14,8 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/cmake/FindFFmpeg.cmake"
   "/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/cmake/PlatformConfig.cmake"
   "/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/examples/simple_receiver/CMakeLists.txt"
+  "/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/examples/virtual_camera_test/CMakeLists.txt"
+  "/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/src/platform/macos/CMakeLists.txt"
   "/opt/homebrew/share/cmake/Modules/CMakeCCompiler.cmake.in"
   "/opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c"
   "/opt/homebrew/share/cmake/Modules/CMakeCInformation.cmake"
@@ -144,10 +146,12 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "CMakeFiles/4.1.2/CMakeCXXCompiler.cmake"
   "CMakeFiles/CMakeDirectoryInformation.cmake"
   "examples/simple_receiver/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "examples/virtual_camera_test/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/luma-core.dir/DependInfo.cmake"
   "examples/simple_receiver/CMakeFiles/simple_receiver.dir/DependInfo.cmake"
+  "examples/virtual_camera_test/CMakeFiles/virtual_camera_test.dir/DependInfo.cmake"
   )

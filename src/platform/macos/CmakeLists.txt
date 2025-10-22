@@ -1,0 +1,25 @@
+# macOS-specific source files
+target_sources(luma-core PRIVATE
+    src/platform/macos/PlatformMac.cpp
+    src/platform/macos/VirtualCameraMac.cpp
+)
+
+# macOS frameworks
+find_library(COCOA Cocoa)
+find_library(CORE_FOUNDATION CoreFoundation)
+find_library(CORE_VIDEO CoreVideo)
+find_library(CORE_MEDIA CoreMedia)
+find_library(VIDEO_TOOLBOX VideoToolbox)
+
+target_link_libraries(luma-core PRIVATE
+    ${COCOA}
+    ${CORE_FOUNDATION} 
+    ${CORE_VIDEO}
+    ${CORE_MEDIA}
+    ${VIDEO_TOOLBOX}
+)
+
+# Include directories
+target_include_directories(luma-core PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/macos
+)

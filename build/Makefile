@@ -142,6 +142,19 @@ simple_receiver/fast:
 	$(MAKE) $(MAKESILENT) -f examples/simple_receiver/CMakeFiles/simple_receiver.dir/build.make examples/simple_receiver/CMakeFiles/simple_receiver.dir/build
 .PHONY : simple_receiver/fast
 
+#=============================================================================
+# Target rules for targets named virtual_camera_test
+
+# Build rule for target.
+virtual_camera_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 virtual_camera_test
+.PHONY : virtual_camera_test
+
+# fast build rule for target.
+virtual_camera_test/fast:
+	$(MAKE) $(MAKESILENT) -f examples/virtual_camera_test/CMakeFiles/virtual_camera_test.dir/build.make examples/virtual_camera_test/CMakeFiles/virtual_camera_test.dir/build
+.PHONY : virtual_camera_test/fast
+
 src/codec/FrameConverter.o: src/codec/FrameConverter.cpp.o
 .PHONY : src/codec/FrameConverter.o
 
@@ -382,6 +395,30 @@ src/platform/macos/PlatformMac.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/luma-core.dir/build.make CMakeFiles/luma-core.dir/src/platform/macos/PlatformMac.cpp.s
 .PHONY : src/platform/macos/PlatformMac.cpp.s
 
+src/platform/macos/VirtualCameraMac.o: src/platform/macos/VirtualCameraMac.cpp.o
+.PHONY : src/platform/macos/VirtualCameraMac.o
+
+# target to build an object file
+src/platform/macos/VirtualCameraMac.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/luma-core.dir/build.make CMakeFiles/luma-core.dir/src/platform/macos/VirtualCameraMac.cpp.o
+.PHONY : src/platform/macos/VirtualCameraMac.cpp.o
+
+src/platform/macos/VirtualCameraMac.i: src/platform/macos/VirtualCameraMac.cpp.i
+.PHONY : src/platform/macos/VirtualCameraMac.i
+
+# target to preprocess a source file
+src/platform/macos/VirtualCameraMac.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/luma-core.dir/build.make CMakeFiles/luma-core.dir/src/platform/macos/VirtualCameraMac.cpp.i
+.PHONY : src/platform/macos/VirtualCameraMac.cpp.i
+
+src/platform/macos/VirtualCameraMac.s: src/platform/macos/VirtualCameraMac.cpp.s
+.PHONY : src/platform/macos/VirtualCameraMac.s
+
+# target to generate assembly for a file
+src/platform/macos/VirtualCameraMac.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/luma-core.dir/build.make CMakeFiles/luma-core.dir/src/platform/macos/VirtualCameraMac.cpp.s
+.PHONY : src/platform/macos/VirtualCameraMac.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -392,6 +429,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... luma-core"
 	@echo "... simple_receiver"
+	@echo "... virtual_camera_test"
 	@echo "... src/codec/FrameConverter.o"
 	@echo "... src/codec/FrameConverter.i"
 	@echo "... src/codec/FrameConverter.s"
@@ -422,6 +460,9 @@ help:
 	@echo "... src/platform/macos/PlatformMac.o"
 	@echo "... src/platform/macos/PlatformMac.i"
 	@echo "... src/platform/macos/PlatformMac.s"
+	@echo "... src/platform/macos/VirtualCameraMac.o"
+	@echo "... src/platform/macos/VirtualCameraMac.i"
+	@echo "... src/platform/macos/VirtualCameraMac.s"
 .PHONY : help
 
 

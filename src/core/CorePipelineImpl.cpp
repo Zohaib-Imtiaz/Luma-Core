@@ -8,9 +8,10 @@ namespace luma
 {
 
     CorePipelineImpl::CorePipelineImpl()
-        : m_udpReceiver(std::make_unique<UdpReceiver>()), m_h264Parser(std::make_unique<H264Parser>()), m_h264Decoder(std::make_unique<H264Decoder>())
+        : m_udpReceiver(std::make_unique<UdpReceiver>()),
+          m_h264Parser(std::make_unique<H264Parser>()),
+          m_h264Decoder(std::make_unique<H264Decoder>()) // Initialize decoder here
     {
-
         m_h264Parser->setNalUnitCallback([this](const std::vector<uint8_t> &nalUnit, uint64_t timestamp)
                                          { onNalUnitReceived(nalUnit, timestamp); });
 
@@ -27,9 +28,10 @@ namespace luma
     {
         if (!m_h264Decoder->initialize())
         {
-            std::cerr << "Failed to initialize H.264 decoder" << std::endl;
+            std::cerr << "❌ Failed to initialize H.264 decoder" << std::endl;
             return false;
         }
+        std::cout << "✅ H264Decoder initialized successfully" << std::endl;
         std::cout << "CorePipelineImpl initialized" << std::endl;
         return true;
     }
@@ -93,45 +95,30 @@ namespace luma
         totalBytes += data.size();
         packetCount++;
 
-        // Always log the first few packets to verify we're receiving data
-        if (packetCount <= 5)
+        // Enhanced logging for first packet to see ALL NAL units
+        if (packetCount == 1)
         {
-            std::cout << "📦 UDP Packet #" << packetCount << ": " << data.size()
-                      << " bytes" << std::endl;
-
-            // Log first 16 bytes to verify format
-            if (data.size() >= 8)
+            std::cout << "🔍 FIRST PACKET ANALYSIS - " << data.size() << " bytes" << std::endl;
+            std::cout << "   Full packet hex: ";
+            for (int i = 0; i < std::min(64, (int)data.size()); i++)
             {
-                printf("   First 16 bytes: ");
-                for (int i = 0; i < 16 && i < data.size(); i++)
-                {
-                    printf("%02x ", data[i]);
-                }
-                printf("\n");
+                printf("%02x ", data[i]);
+            }
+            printf("\n");
 
-                // Check for H.264 start code (0x00000001 or 0x000001)
-                if (data.size() >= 4)
+            // Look for all start codes in the first packet
+            size_t startCodeCount = 0;
+            for (size_t i = 0; i < data.size() - 3; i++)
+            {
+                if (data[i] == 0x00 && data[i + 1] == 0x00 && data[i + 2] == 0x00 && data[i + 3] == 0x01)
                 {
-                    if (data[0] == 0x00 && data[1] == 0x00 && data[2] == 0x00 && data[3] == 0x01)
-                    {
-                        std::cout << "   ✅ H.264 4-byte start code detected" << std::endl;
-                    }
-                    else if (data[0] == 0x00 && data[1] == 0x00 && data[2] == 0x01)
-                    {
-                        std::cout << "   ✅ H.264 3-byte start code detected" << std::endl;
-                    }
-                    else
-                    {
-                        std::cout << "   ❓ Unknown format - no H.264 start code" << std::endl;
-                    }
+                    startCodeCount++;
+                    uint8_t nalType = (i + 4 < data.size()) ? (data[i + 4] & 0x1F) : 0;
+                    std::cout << "   Start code #" << startCodeCount << " at position " << i
+                              << " -> NAL type: " << (int)nalType << std::endl;
                 }
             }
-        }
-        // Then log every 50th packet
-        else if (packetCount % 50 == 0)
-        {
-            std::cout << "📦 UDP Packet #" << packetCount << ": " << data.size()
-                      << " bytes, total: " << totalBytes << " bytes" << std::endl;
+            std::cout << "   Total start codes found: " << startCodeCount << std::endl;
         }
 
         // Parse H.264 data
@@ -172,13 +159,9 @@ namespace luma
             break;
         }
 
-        // Always log SPS/PPS and first few frames
-        if (nalType == 7 || nalType == 8 || m_frameCount <= 10)
-        {
-            std::cout << "🎯 NAL Unit #" << m_frameCount << ": " << nalTypeName
-                      << " (" << static_cast<int>(nalType) << "), "
-                      << nalUnit.size() << " bytes" << std::endl;
-        }
+        std::cout << "🎯 CorePipeline: NAL Unit #" << m_frameCount << ": " << nalTypeName
+                  << " (" << static_cast<int>(nalType) << "), "
+                  << nalUnit.size() << " bytes" << std::endl;
 
         // Handle different NAL unit types
         switch (nalType)
@@ -194,50 +177,47 @@ namespace luma
             break;
 
         case 5: // IDR frame (keyframe)
-        case 1: // Non-IDR frame
-            // Try to decode the frame
-            if (m_h264Decoder->isInitialized())
+            std::cout << "🚀 ATTEMPTING DECODE: IDR frame, " << nalUnit.size() << " bytes" << std::endl;
+
+            if (m_h264Decoder && m_h264Decoder->isInitialized())
             {
                 std::vector<uint8_t> decodedFrame;
                 int width, height;
 
-                if (m_h264Decoder->decode(nalUnit.data(), nalUnit.size(), decodedFrame, width, height))
+                // Use the new method that combines SPS/PPS with the frame
+                bool success = m_h264Decoder->decodeFrameWithSpsPps(
+                    m_spsData.data(), m_spsData.size(),
+                    m_ppsData.data(), m_ppsData.size(),
+                    nalUnit.data(), nalUnit.size(),
+                    decodedFrame, width, height);
+
+                if (success)
                 {
-                    // We have a decoded frame!
+                    std::cout << "🎉 DECODE SUCCESS: Frame #" << m_frameCount << ": "
+                              << width << "x" << height << " (" << decodedFrame.size() << " bytes RGBA)" << std::endl;
+
                     if (m_frameCallback)
                     {
                         m_frameCallback(decodedFrame.data(), width, height, m_userdata);
                     }
-
-                    // Log decoded frames
-                    if (m_frameCount <= 10 || m_frameCount % 30 == 0)
-                    {
-                        std::cout << "🎉 Decoded frame #" << m_frameCount << ": "
-                                  << width << "x" << height << std::endl;
-                    }
                 }
                 else
                 {
-                    if (m_frameCount <= 5)
-                    {
-                        std::cout << "❌ Failed to decode NAL unit type " << nalTypeName << std::endl;
-                    }
+                    std::cout << "❌ DECODE FAILED: " << nalTypeName << " frame" << std::endl;
                 }
             }
             else
             {
-                if (m_frameCount <= 5)
-                {
-                    std::cout << "⚠️  Decoder not initialized, skipping frame" << std::endl;
-                }
+                std::cout << "⚠️  Decoder not ready" << std::endl;
             }
             break;
 
+        case 1: // Non-IDR frame
+            std::cout << "📹 SLICE frame, " << nalUnit.size() << " bytes (not decoding slices yet)" << std::endl;
+            break;
+
         default:
-            if (m_frameCount <= 10)
-            {
-                std::cout << "🔍 Other NAL type: " << nalTypeName << " (" << nalUnit.size() << " bytes)" << std::endl;
-            }
+            std::cout << "🔍 Other NAL type: " << nalTypeName << std::endl;
             break;
         }
     }

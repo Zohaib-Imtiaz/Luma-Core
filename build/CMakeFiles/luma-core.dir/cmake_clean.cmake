@@ -19,6 +19,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/luma-core.dir/src/platform/common/PlatformBase.cpp.o.d"
   "CMakeFiles/luma-core.dir/src/platform/macos/PlatformMac.cpp.o"
   "CMakeFiles/luma-core.dir/src/platform/macos/PlatformMac.cpp.o.d"
+  "CMakeFiles/luma-core.dir/src/platform/macos/VirtualCameraMac.cpp.o"
+  "CMakeFiles/luma-core.dir/src/platform/macos/VirtualCameraMac.cpp.o.d"
   "libluma-core.a"
   "libluma-core.pdb"
 )

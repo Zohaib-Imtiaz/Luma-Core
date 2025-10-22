@@ -36,7 +36,10 @@ target_sources(luma-core PRIVATE
 if(LUMA_PLATFORM_MACOS)
     target_sources(luma-core PRIVATE
         src/platform/macos/PlatformMac.cpp
+        src/platform/macos/VirtualCameraMac.cpp
     )
+    # Include macOS-specific configuration
+    include(src/platform/macos/CMakeLists.txt)
 endif()
 
 # Include directories
@@ -61,3 +64,4 @@ include(cmake/FindFFmpeg.cmake)
 
 # Add examples
 add_subdirectory(examples/simple_receiver)
+add_subdirectory(examples/virtual_camera_test)

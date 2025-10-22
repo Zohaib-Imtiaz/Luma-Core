@@ -4,3 +4,6 @@
 /Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/build/examples/simple_receiver/CMakeFiles/simple_receiver.dir
 /Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/build/examples/simple_receiver/CMakeFiles/edit_cache.dir
 /Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/build/examples/simple_receiver/CMakeFiles/rebuild_cache.dir
+/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/build/examples/virtual_camera_test/CMakeFiles/virtual_camera_test.dir
+/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/build/examples/virtual_camera_test/CMakeFiles/edit_cache.dir
+/Users/muhammadzohaibimtiaz/Documents/Zohaib/personal/luma-desktop-core/build/examples/virtual_camera_test/CMakeFiles/rebuild_cache.dir
