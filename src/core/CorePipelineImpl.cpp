@@ -133,10 +133,10 @@ namespace luma
 
         m_frameCount++;
 
-        // Get NAL unit type (first byte after start code, lower 5 bits)
+        // Get NAL unit type
         uint8_t nalType = nalUnit[0] & 0x1F;
-
         const char *nalTypeName = "UNKNOWN";
+
         switch (nalType)
         {
         case 1:
@@ -160,31 +160,47 @@ namespace luma
         }
 
         std::cout << "🎯 CorePipeline: NAL Unit #" << m_frameCount << ": " << nalTypeName
-                  << " (" << static_cast<int>(nalType) << "), "
-                  << nalUnit.size() << " bytes" << std::endl;
+                  << " (" << static_cast<int>(nalType) << "), " << nalUnit.size() << " bytes" << std::endl;
 
-        // Handle different NAL unit types
+        // Handle SPS/PPS storage
         switch (nalType)
         {
         case 7: // SPS
             m_spsData = nalUnit;
+            m_hasSpsPps = !m_spsData.empty() && !m_ppsData.empty();
             std::cout << "💾 Stored SPS (" << nalUnit.size() << " bytes)" << std::endl;
+            if (m_hasSpsPps)
+            {
+                std::cout << "✅ SPS/PPS now available for decoding" << std::endl;
+            }
             break;
 
         case 8: // PPS
             m_ppsData = nalUnit;
+            m_hasSpsPps = !m_spsData.empty() && !m_ppsData.empty();
             std::cout << "💾 Stored PPS (" << nalUnit.size() << " bytes)" << std::endl;
+            if (m_hasSpsPps)
+            {
+                std::cout << "✅ SPS/PPS now available for decoding" << std::endl;
+            }
             break;
 
-        case 5: // IDR frame (keyframe)
-            std::cout << "🚀 ATTEMPTING DECODE: IDR frame, " << nalUnit.size() << " bytes" << std::endl;
+        case 5: // IDR frame
+        case 1: // SLICE frame
+            if (!m_hasSpsPps)
+            {
+                std::cout << "⏳ Skipping frame - waiting for SPS/PPS data" << std::endl;
+                break;
+            }
+
+            std::cout << "🚀 ATTEMPTING DECODE: " << nalTypeName << " frame, "
+                      << nalUnit.size() << " bytes" << std::endl;
 
             if (m_h264Decoder && m_h264Decoder->isInitialized())
             {
                 std::vector<uint8_t> decodedFrame;
                 int width, height;
 
-                // Use the new method that combines SPS/PPS with the frame
                 bool success = m_h264Decoder->decodeFrameWithSpsPps(
                     m_spsData.data(), m_spsData.size(),
                     m_ppsData.data(), m_ppsData.size(),
@@ -193,7 +209,7 @@ namespace luma
 
                 if (success)
                 {
-                    std::cout << "🎉 DECODE SUCCESS: Frame #" << m_frameCount << ": "
+                    std::cout << "🎉 DECODE SUCCESS: " << nalTypeName << " Frame #" << m_frameCount << ": "
                               << width << "x" << height << " (" << decodedFrame.size() << " bytes RGBA)" << std::endl;
 
                     if (m_frameCallback)
@@ -210,10 +226,6 @@ namespace luma
             {
                 std::cout << "⚠️  Decoder not ready" << std::endl;
             }
-            break;
-
-        case 1: // Non-IDR frame
-            std::cout << "📹 SLICE frame, " << nalUnit.size() << " bytes (not decoding slices yet)" << std::endl;
             break;
 
         default:
